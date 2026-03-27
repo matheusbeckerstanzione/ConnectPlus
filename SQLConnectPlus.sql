@@ -1,0 +1,24 @@
+CREATE DATABASE ConnectPlus;
+
+USE ConnectPlus;
+
+CREATE TABLE TipoContato(
+Id_tipoContato UNIQUEIDENTIFIER PRIMARY KEY DEFAULT ((NEWID())),
+Titulo NVARCHAR(255),
+
+);
+
+SELECT * FROM TipoContato;
+
+CREATE TABLE Contato(
+Id_contato UNIQUEIDENTIFIER PRIMARY KEY DEFAULT ((NEWID())),
+Nome VARCHAR (255) NOT NULL,
+DadosDoContato VARCHAR (255) NOT NULL,
+Foto NVARCHAR(255),
+
+Id_tipoContato UNIQUEIDENTIFIER FOREIGN KEY REFERENCES TipoContato(Id_tipoContato)
+);
+
+SELECT * FROM Contato;
+
+DROP DATABASE ConnectPlus;
